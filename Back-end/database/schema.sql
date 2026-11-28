@@ -44,22 +44,43 @@ CREATE TABLE IF NOT EXISTS codigo_recuperacion (
     id_codigo INT AUTO_INCREMENT PRIMARY KEY,
     id_usuario INT NOT NULL,
     codigo VARCHAR(255) NOT NULL,
+    intentos_fallidos INT NOT NULL DEFAULT 0,
     fecha_creacion DATETIME NOT NULL,
     fecha_expiracion DATETIME NOT NULL,
     utilizado BOOLEAN NOT NULL,
     FOREIGN KEY (id_usuario) REFERENCES usuario(id_usuario)
 );
 
+CREATE TABLE IF NOT EXISTS cliente (
+    id_cliente INT AUTO_INCREMENT PRIMARY KEY,
+    id_usuario INT NULL,
+    nombre VARCHAR(150) NOT NULL,
+    tipo_cliente VARCHAR(50) NOT NULL DEFAULT 'persona',
+    tipo_documento VARCHAR(20) NOT NULL DEFAULT 'CC',
+    numero_documento VARCHAR(50) NOT NULL UNIQUE,
+    telefono VARCHAR(50) NULL,
+    correo VARCHAR(150) NULL,
+    direccion VARCHAR(255) NULL,
+    ciudad VARCHAR(100) NULL,
+    estado VARCHAR(50) NOT NULL DEFAULT 'activo',
+    notas VARCHAR(500) NULL,
+    fecha_creacion DATETIME NOT NULL,
+    FOREIGN KEY (id_usuario) REFERENCES usuario(id_usuario)
+);
+
 CREATE TABLE IF NOT EXISTS proyecto (
     id_proyecto INT AUTO_INCREMENT PRIMARY KEY,
     id_usuario INT NOT NULL,
+    id_cliente INT NULL,
     nombre VARCHAR(150) NOT NULL,
     descripcion VARCHAR(500) NULL,
-    cliente VARCHAR(150) NOT NULL,
+    cliente VARCHAR(150) NULL,
     ubicacion VARCHAR(255) NULL,
-    estado VARCHAR(50) NOT NULL,
+    area_m2 DECIMAL(10, 2) NULL DEFAULT 0.0,
+    estado VARCHAR(50) NOT NULL DEFAULT 'activo',
     fecha_creacion DATETIME NOT NULL,
-    FOREIGN KEY (id_usuario) REFERENCES usuario(id_usuario)
+    FOREIGN KEY (id_usuario) REFERENCES usuario(id_usuario),
+    FOREIGN KEY (id_cliente) REFERENCES cliente(id_cliente)
 );
 
 CREATE TABLE IF NOT EXISTS material (
