@@ -13,6 +13,8 @@ class DetallePresupuestoSchema(Schema):
     cantidad = fields.Decimal(required=True, as_string=True, places=2)
     precio_unitario = fields.Decimal(required=True, as_string=True, places=2)
     subtotal = fields.Decimal(as_string=True, places=2)
+    proveedor = fields.Str(dump_default="Catálogo Base", load_default="Catálogo Base", allow_none=True)
+    url_referencia = fields.Str(allow_none=True)
 
 
 class PresupuestoSchema(Schema):
@@ -44,6 +46,8 @@ class DetalleVersionPresupuestoSchema(Schema):
     cantidad = fields.Decimal(as_string=True, places=2, dump_only=True)
     precio_unitario = fields.Decimal(as_string=True, places=2, dump_only=True)
     subtotal = fields.Decimal(as_string=True, places=2, dump_only=True)
+    proveedor = fields.Str(dump_only=True)
+    url_referencia = fields.Str(dump_only=True)
 
 
 class VersionPresupuestoSchema(Schema):
