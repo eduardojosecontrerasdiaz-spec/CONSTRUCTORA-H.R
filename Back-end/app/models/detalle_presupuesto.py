@@ -38,6 +38,17 @@ class DetallePresupuesto(db.Model):
         default=0
     )
 
+    proveedor = db.Column(
+        db.String(100),
+        nullable=True,
+        default="Catálogo Base"
+    )
+
+    url_referencia = db.Column(
+        db.String(500),
+        nullable=True
+    )
+
     presupuesto = db.relationship(
         "Presupuesto",
         back_populates="detalles"
