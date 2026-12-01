@@ -23,6 +23,12 @@ class CodigoRecuperacion(db.Model):
         nullable=False
     )
 
+    intentos_fallidos = db.Column(
+        db.Integer,
+        nullable=False,
+        default=0
+    )
+
     fecha_creacion = db.Column(
         db.DateTime,
         nullable=False,

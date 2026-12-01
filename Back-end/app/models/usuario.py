@@ -80,3 +80,15 @@ class Usuario(db.Model):
         "Auditoria",
         back_populates="usuario"
     )
+
+    def to_dict(self):
+        return {
+            "id_usuario": self.id_usuario,
+            "id_rol": self.id_rol,
+            "rol": self.rol.nombre if self.rol else None,
+            "nombre": self.nombre,
+            "apellido": self.apellido,
+            "correo": self.correo,
+            "estado": self.estado,
+            "fecha_creacion": self.fecha_creacion.isoformat() if self.fecha_creacion else None,
+        }
