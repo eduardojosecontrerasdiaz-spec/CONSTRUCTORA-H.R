@@ -10,6 +10,7 @@ class TestPresupuestoController(unittest.TestCase):
 
     def setUp(self):
         self.app = Flask(__name__)
+        self.app.config["LOGIN_DISABLED"] = True
         self.app.register_blueprint(
             presupuesto_bp,
             url_prefix="/api"
