@@ -65,3 +65,45 @@ class Material(db.Model):
         back_populates="material",
         cascade="save-update, merge"
     )
+
+    def to_dict(self):
+        # Obtener el último precio registrado de proveedor si existe
+        ultimo_precio_proveedor = None
+        proveedor_nombre = None
+        proveedores_dict = {}
+
+        if self.materiales_proveedores:
+            prov = self.materiales_proveedores[0]
+            proveedor_nombre = prov.proveedor
+            if prov.historial_precios:
+                ultimo_hist = prov.historial_precios[-1]
+                ultimo_precio_proveedor = float(ultimo_hist.precio)
+
+            for p in self.materiales_proveedores:
+                if p.activo:
+                    u_hist = p.historial_precios[-1] if p.historial_precios else None
+                    proveedores_dict[p.proveedor] = {
+                        "id_material_proveedor": p.id_material_proveedor,
+                        "proveedor": p.proveedor,
+                        "sku": p.sku,
+                        "nombre_producto": p.nombre_producto,
+                        "marca": p.marca,
+                        "enlace": p.enlace or (u_hist.enlace if u_hist else None),
+                        "precio": float(u_hist.precio) if u_hist else None,
+                        "precio_lista": float(u_hist.precio_lista) if (u_hist and u_hist.precio_lista) else None,
+                        "vendedor": u_hist.vendedor if u_hist else None,
+                        "fecha_consulta": u_hist.fecha_consulta.isoformat() if u_hist else None
+                    }
+
+        return {
+            "id_material": self.id_material,
+            "nombre": self.nombre,
+            "descripcion": self.descripcion,
+            "unidad_medida": self.unidad_medida,
+            "precio_material": float(self.precio_material) if self.precio_material is not None else 0.0,
+            "estado": self.estado,
+            "fecha_creacion": self.fecha_creacion.isoformat() if self.fecha_creacion else None,
+            "proveedor": proveedor_nombre,
+            "precio_proveedor": ultimo_precio_proveedor,
+            "proveedores": proveedores_dict,
+        }
