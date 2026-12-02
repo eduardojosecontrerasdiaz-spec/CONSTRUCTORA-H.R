@@ -1,5 +1,6 @@
 from app.scrapers.base_scraper import BaseScraper
 from app.scrapers.easy_scraper import EasyScraper
+from app.scrapers.homecenter_scraper import HomecenterScraper
 
 
 class ScraperManager:
@@ -8,6 +9,7 @@ class ScraperManager:
     def __init__(self):
         self._scrapers = {}
         self.register("easy_colombia", EasyScraper(), overwrite=False)
+        self.register("homecenter_colombia", HomecenterScraper(), overwrite=False)
 
     def register(self, name: str, scraper: BaseScraper, overwrite: bool = False):
         """Registra un nuevo conector de proveedor evitando sobrescribir por accidente."""
