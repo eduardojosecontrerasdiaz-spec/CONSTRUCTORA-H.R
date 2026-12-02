@@ -23,7 +23,7 @@ class DetallePlantilla(db.Model):
     )
 
     cantidad = db.Column(
-        db.Numeric(12, 2),
+        db.Numeric(12, 4),
         nullable=False
     )
 
@@ -47,3 +47,16 @@ class DetallePlantilla(db.Model):
         "Material",
         back_populates="detalles_plantilla"
     )
+
+    def to_dict(self):
+        return {
+            "id_detalle_plantilla": self.id_detalle_plantilla,
+            "id_plantilla": self.id_plantilla,
+            "id_material": self.id_material,
+            "material_nombre": self.material.nombre if self.material else None,
+            "unidad_medida": self.material.unidad_medida if self.material else None,
+            "precio_material_actual": float(self.material.precio_material) if self.material and self.material.precio_material is not None else 0.0,
+            "cantidad_por_m2": float(self.cantidad) if self.cantidad is not None else 0.0,
+            "precio_unitario": float(self.precio_unitario) if self.precio_unitario is not None else 0.0,
+            "subtotal": float(self.subtotal) if self.subtotal is not None else 0.0
+        }

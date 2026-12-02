@@ -48,5 +48,17 @@ class Plantilla(db.Model):
 
     detalles = db.relationship(
         "DetallePlantilla",
-        back_populates="plantilla"
+        back_populates="plantilla",
+        cascade="all, delete-orphan"
     )
+
+    def to_dict(self):
+        return {
+            "id_plantilla": self.id_plantilla,
+            "id_usuario": self.id_usuario,
+            "nombre": self.nombre,
+            "descripcion": self.descripcion,
+            "estado": self.estado,
+            "fecha_creacion": self.fecha_creacion.isoformat() if self.fecha_creacion else None,
+            "detalles": [d.to_dict() for d in self.detalles] if self.detalles else []
+        }
