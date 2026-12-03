@@ -17,6 +17,7 @@ from app.models.ingreso import Ingreso
 from app.models.egreso import Egreso
 from app.models.notificacion import Notificacion
 from app.models.auditoria import Auditoria
+from app.models.cliente import Cliente
 
 __all__ = [
     "Rol",
@@ -25,6 +26,7 @@ __all__ = [
     "Usuario",
     "CodigoRecuperacion",
     "Proyecto",
+    "Cliente",
     "Material",
     "MaterialProveedor",
     "HistorialPrecioMaterial",
