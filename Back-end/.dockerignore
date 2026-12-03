@@ -1,0 +1,41 @@
+# ==============================================================================
+# DOCKERIGNORE — BACK-END CONSTRUCTORA H.R.
+# ==============================================================================
+
+# Entornos virtuales locales
+venv/
+.venv/
+env/
+node_modules/
+
+# Bytecode y archivos temporales de Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Control de versiones
+.git/
+.gitignore
+.github/
+
+# Secretos y variables de entorno locales
+.env
+.env.*
+!.env.example
+
+# Bases de datos SQLite y respaldos locales
+*.db
+*.sqlite
+*.sqlite3
+constructora_hr.db
+
+# Registros y temporales del sistema
+*.log
+tmp/
+temp/
+.DS_Store
+Thumbs.db

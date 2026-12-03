@@ -1,0 +1,62 @@
+# ==============================================================================
+# RAILWAY DEPLOYMENT CONFIGURATION — BACK-END API (CONSTRUCTORA H.R.)
+# ==============================================================================
+# Configuración declarativa para el servicio de Backend en Railway.
+#
+# LISTA DE VARIABLES DE ENTORNO REQUERIDAS (Configurar en Railway Dashboard):
+# ------------------------------------------------------------------------------
+# 1. FLASK_ENV=production
+# 2. SECRET_KEY=<cadena criptográfica de mínimo 32 caracteres generada aleatoriamente>
+# 3. CORS_ORIGINS=https://${{Frontend.RAILWAY_PUBLIC_DOMAIN}},http://localhost:5173
+# 4. DB_USER=${{MySQL.MYSQLUSER}}
+# 5. DB_PASSWORD=${{MySQL.MYSQLPASSWORD}}
+# 6. DB_HOST=${{MySQL.MYSQLHOST}}
+# 7. DB_PORT=${{MySQL.MYSQLPORT}}
+# 8. DB_NAME=${{MySQL.MYSQLDATABASE}}
+# 9. USE_SQLITE=false
+# 10. PYTHONUNBUFFERED=1
+#
+# ------------------------------------------------------------------------------
+# INICIALIZACIÓN INICIAL DE BASE DE DATOS (CUANDO LA BD NACE VACÍA):
+# ------------------------------------------------------------------------------
+# Por seguridad, no se ejecuta en preDeployCommand para evitar bloqueos en el
+# primer despliegue cuando la base de datos de Railway aún no contiene tablas ni roles.
+#
+# Ejecutar UNA SOLA VEZ mediante la consola web de Railway o Railway CLI:
+#   railway run python database/seed.py
+#
+# Este comando crea las tablas base (db.create_all()), inicializa los 3 roles
+# fundamentales (Administrador, Ingeniero, Operador), los usuarios por defecto,
+# permisos y el catálogo de insumos y plantillas.
+# Posteriormente, para auditoría de clientes existentes:
+#   railway run python database/migracion_id_cliente.py
+#
+# ------------------------------------------------------------------------------
+# CÓMO CONFIGURAR EL SERVICIO CRON INDEPENDIENTE EN RAILWAY:
+# ------------------------------------------------------------------------------
+# Para la actualización diaria desatendida de precios de materiales:
+# 1. En el Dashboard de Railway, crear un nuevo servicio ("New" -> "GitHub Repo")
+#    vinculado al mismo repositorio.
+# 2. Configurar "Root Directory" como "/Back-end".
+# 3. Nombrar el servicio como "price-updater-cron".
+# 4. En Service Settings -> "Custom Start Command", ingresar:
+#      python -m app.tasks.actualizar_precios
+# 5. En Service Settings -> "Cron Schedule", ingresar:
+#      0 3 * * *
+#    (Ejecuta todos los días a las 03:00 UTC / 22:00 COT).
+# 6. Desactivar "Public Networking" en ese worker (no expone puertos HTTP).
+# 7. Compartir las mismas variables de base de datos y FLASK_ENV=production.
+# ==============================================================================
+
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+# Verificación de salud periódica antes de transferir tráfico activo
+healthcheckPath = "/api/health"
+healthcheckTimeout = 120
+
+# Política de reinicio ante fallos
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 5
