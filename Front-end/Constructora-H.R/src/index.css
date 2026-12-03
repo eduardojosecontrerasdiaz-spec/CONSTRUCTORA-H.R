@@ -7,18 +7,20 @@
 :root {
   --font-body: 'Inter', sans-serif;
   --font-heading: 'Oswald', sans-serif;
-  --brand-orange: #ff6b35;
-  --brand-orange-dark: #ff5722;
+  --brand-orange: #D66928;
+  --brand-orange-dark: #b8541b;
+  --brand-primary: #2D5A33;
+  --brand-primary-dark: #234728;
   --surface: #ffffff;
-  --page-background: #f8f8f7;
-  --text-primary: #1a1a1a;
-  --text-secondary: #718096;
-  --border-soft: #dedbd5;
-  --success-background: #e6f4ea;
-  --success-text: #1e7e34;
+  --page-background: #F4F7F5;
+  --text-primary: #0f172a;
+  --text-secondary: #64748b;
+  --border-soft: #cbd5e1;
+  --success-background: #E8F5EE;
+  --success-text: #2D5A33;
   --pending-background: #fef3d6;
   --pending-text: #8a6414;
-  --neutral-background: #edf2f7;
+  --neutral-background: #F4F7F5;
   --alert: #e53e3e;
 }
 
@@ -48,6 +50,28 @@ h6,
 }
 
 .stat-number,
-.project-date {
+.project-date,
+.tabular-nums,
+.cad-kpi-value,
+.cad-budget-amount,
+.cad-recent-amount,
+.cad-bar-val,
+.cad-table td,
+.cad-recent-table td,
+.cad-light-table td,
+.calc-subtotal,
+.price-cell,
+[data-tabular] {
   font-variant-numeric: tabular-nums;
+}
+
+@keyframes cadSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }

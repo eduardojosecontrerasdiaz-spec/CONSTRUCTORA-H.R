@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 48" fill="none">
+  <!-- Easy Red Rounded Badge -->
+  <rect width="150" height="48" rx="8" fill="#E20613"/>
+  <!-- Cencosud Yellow Accent Arc -->
+  <path d="M 22 40 C 55 45, 95 45, 128 40" stroke="#FFD100" stroke-width="3" stroke-linecap="round"/>
+  <!-- "easy" Lowercase Bold Brandmark -->
+  <text x="75" y="32" font-family="-apple-system, BlinkMacSystemFont, 'Arial Rounded MT Bold', 'Montserrat', sans-serif" font-weight="900" font-size="31" fill="#FFFFFF" text-anchor="middle" letter-spacing="-0.5">easy</text>
+</svg>

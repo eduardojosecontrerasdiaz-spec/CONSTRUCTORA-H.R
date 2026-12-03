@@ -1,100 +1,63 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import './App.css';
 import { AuthProvider } from './context/AuthContext';
+import { ToastProvider } from './context/ToastContext';
 import { ProtectedRoute } from './components/ProtectedRoute';
+import { Layout } from './components/Layout';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { LoginPage } from './pages/auth/LoginPage';
 import { ProyectosPage } from './pages/proyectos/ProyectosPage';
 import { ClientesPage } from './pages/clientes/ClientesPage';
 import { ReportesPage } from './pages/reportes/ReportesPage';
 import { PresupuestosPage } from './pages/presupuestos/PresupuestosPage';
 import { HistorialPage } from './pages/historial/HistorialPage';
-import { PlantillasPage } from './pages/plantillas/PlantillasPage';
 import { PreciosPage } from './pages/precios/PreciosPage';
+import { PlantillasPage } from './pages/plantillas/PlantillasPage';
+import { FinanzasPage } from './pages/finanzas/FinanzasPage';
+import { UsuariosPage } from './pages/usuarios/UsuariosPage';
+import { AuditoriaPage } from './pages/auditoria/AuditoriaPage';
 import Dashboard from './pages/dashboard/Dashboardpage';
 
 function App() {
   return (
-    <AuthProvider>
-      <BrowserRouter>
-        <Routes>
-          <Route path="/login" element={<LoginPage />} />
-          <Route
-            path="/"
-            element={
-              <ProtectedRoute>
-                <ProyectosPage />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/proyectos"
-            element={
-              <ProtectedRoute>
-                <ProyectosPage />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/clientes"
-            element={
-              <ProtectedRoute>
-                <ClientesPage />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/reportes"
-            element={
-              <ProtectedRoute>
-                <ReportesPage />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/dashboard"
-            element={
-              <ProtectedRoute>
-                <Dashboard />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/presupuestos"
-            element={
-              <ProtectedRoute>
-                <PresupuestosPage />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/historial"
-            element={
-              <ProtectedRoute>
-                <HistorialPage />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/plantillas"
-            element={
-              <ProtectedRoute>
-                <PlantillasPage />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/precios"
-            element={
-              <ProtectedRoute>
-                <PreciosPage />
-              </ProtectedRoute>
-            }
-          />
-        </Routes>
-      </BrowserRouter>
-    </AuthProvider>
+    <ErrorBoundary>
+      <AuthProvider>
+        <ToastProvider>
+          <BrowserRouter>
+            <Routes>
+              {/* Public login/register route */}
+              <Route path="/login" element={<LoginPage />} />
+
+              {/* Protected Routes wrapped in common Layout */}
+              <Route
+                element={
+                  <ProtectedRoute>
+                    <Layout />
+                  </ProtectedRoute>
+                }
+              >
+                <Route path="/" element={<Navigate to="/dashboard" replace />} />
+                <Route path="/dashboard" element={<Dashboard />} />
+                <Route path="/proyectos" element={<ProyectosPage />} />
+                <Route path="/clientes" element={<ClientesPage />} />
+                <Route path="/precios" element={<PreciosPage />} />
+                <Route path="/presupuestos" element={<PresupuestosPage />} />
+                <Route path="/plantillas" element={<PlantillasPage />} />
+                <Route path="/finanzas" element={<FinanzasPage />} />
+                <Route path="/historial" element={<HistorialPage />} />
+                <Route path="/reportes" element={<ReportesPage />} />
+                <Route path="/usuarios" element={<UsuariosPage />} />
+                <Route path="/auditoria" element={<AuditoriaPage />} />
+              </Route>
+
+              {/* Catch-all fallback */}
+              <Route path="*" element={<Navigate to="/dashboard" replace />} />
+            </Routes>
+          </BrowserRouter>
+        </ToastProvider>
+      </AuthProvider>
+    </ErrorBoundary>
   );
 }
 
-
-export default App
+export default App;
